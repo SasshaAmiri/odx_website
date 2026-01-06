@@ -1,0 +1,518 @@
+:root {
+  --bg-dark: #080C14;
+  --bg-darker: #05070a;
+  --text-white: #FFFFFF;
+  --text-gray: #B0B8C8;
+  --odx-blue: #00C6FF;
+  --odx-purple: #6C37E0;
+  --afos-red: #FF1F3D;
+  --afos-red-dim: rgba(255, 31, 61, 0.1);
+  --font-main: 'Inter', sans-serif;
+  --font-jp: 'Noto Sans JP', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-white);
+  font-family: var(--font-main);
+  /* Fallback for Japanese text */
+  font-family: var(--font-main), var(--font-jp);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Background Canvas */
+#bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Typography & Utils */
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+a {
+  color: var(--text-white);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: var(--odx-blue);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section-title {
+  font-size: 2rem;
+  margin-bottom: 3rem;
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(to right, var(--text-white), var(--text-gray));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Animations */
+.fade-in,
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in.visible,
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delay-1 {
+  transition-delay: 0.1s;
+}
+
+.delay-2 {
+  transition-delay: 0.2s;
+}
+
+.delay-3 {
+  transition-delay: 0.3s;
+}
+
+/* Hero Section */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  padding: 0 1rem 15vh;
+  /* Added bottom padding to visually shift content upwards */
+}
+
+.logo-container {
+  margin-bottom: 1rem;
+  /* Reduced spacing */
+}
+
+.hero-logo {
+  width: 200px;
+  /* Increased from 120px */
+  height: auto;
+  opacity: 1;
+  /* Made fully opaque for better visibility */
+  filter: drop-shadow(0 0 10px rgba(0, 198, 255, 0.3));
+  /* Added subtle glow */
+}
+
+#hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+#hero h2 {
+  font-size: clamp(1.2rem, 2vw, 2rem);
+  font-weight: 300;
+  color: var(--odx-blue);
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: linear-gradient(to right, var(--odx-blue), var(--odx-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#hero p {
+  font-size: 1.1rem;
+  color: var(--text-gray);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--text-gray);
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+}
+
+.scroll-indicator .line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--odx-blue), transparent);
+  margin-top: 0.5rem;
+}
+
+/* Sections General */
+section {
+  padding: 8rem 0;
+  position: relative;
+  z-index: 1;
+  /* Above canvas */
+}
+
+/* About Section */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--odx-blue);
+}
+
+.card .icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  /* Use a gradient circle behind icon? Minimal for now */
+}
+
+.card h3 {
+  margin-bottom: 1rem;
+  color: var(--text-white);
+}
+
+.card p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+}
+
+/* Focus Section */
+#focus {
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.5));
+}
+
+.content-block h3 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.content-block p {
+  color: var(--text-gray);
+  max-width: 800px;
+  font-size: 1.1rem;
+}
+
+/* AFOS Section (Red Theme) */
+#afos {
+  background: linear-gradient(to bottom, #0a0002, var(--bg-dark));
+  border-top: 1px solid var(--afos-red);
+  border-bottom: 1px solid var(--afos-red);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle red glow in AFOS bg */
+#afos::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 80% 20%, rgba(255, 31, 61, 0.15), transparent 40%);
+  pointer-events: none;
+}
+
+.afos-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.afos-header h2 {
+  font-size: 3rem;
+  color: var(--afos-red);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 20px rgba(255, 31, 61, 0.5);
+}
+
+.afos-header .subtitle {
+  color: var(--text-white);
+  font-weight: 300;
+  letter-spacing: 0.2em;
+}
+
+.concept-block {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.concept-block h3 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.concept-block .lead {
+  font-size: 1.5rem;
+  color: var(--afos-red);
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.product-highlight {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 4rem;
+}
+
+.product-card {
+  background: rgba(20, 0, 5, 0.6);
+  border: 1px solid var(--afos-red);
+  padding: 2rem;
+  border-radius: 4px;
+  /* More industrial/tech feel */
+  max-width: 400px;
+  text-align: center;
+}
+
+.product-card h4 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.product-card .price {
+  display: block;
+  font-size: 1.8rem;
+  color: var(--afos-red);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+@media (max-width: 768px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.logic-item {
+  border-left: 3px solid var(--afos-red);
+  padding-left: 1.5rem;
+}
+
+.logic-item h4 {
+  color: var(--text-white);
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+/* Join Section */
+#join {
+  text-align: center;
+  background: linear-gradient(to top, rgba(108, 55, 224, 0.1), transparent);
+  padding: 10rem 0;
+}
+
+.join-title {
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  margin-bottom: 1rem;
+  background: linear-gradient(to right, var(--text-white), var(--odx-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.02em;
+}
+
+.join-subtitle {
+  font-size: 1.2rem;
+  color: var(--odx-blue);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 3rem;
+  font-weight: 600;
+}
+
+.join-text {
+  font-size: 1.1rem;
+  color: var(--text-gray);
+  line-height: 2;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Footer */
+/* Footer */
+footer {
+  padding: 4rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.9rem;
+  color: var(--text-gray);
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.footer-logo-img {
+  width: 80px;
+  /* Smaller than hero logo */
+  height: auto;
+  margin-bottom: 1rem;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+
+.footer-logo-img:hover {
+  opacity: 1;
+}
+
+.footer-right {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-contact {
+  font-size: 0.95rem;
+  color: var(--text-white);
+  font-weight: 600;
+}
+
+.social-links a {
+  margin-left: 1.5rem;
+  /* Left margin for right aligned links */
+  margin-right: 0;
+  color: var(--text-gray);
+}
+
+.social-links a:hover {
+  color: var(--text-white);
+}
+
+.credits a {
+  text-decoration: underline;
+}
+
+.copyright {
+  font-size: 0.8rem;
+  opacity: 0.6;
+  margin-top: 1rem;
+}
+
+/* 📱 Responsive Adjustments */
+@media (max-width: 768px) {
+
+  /* Typography Scale Down */
+  #hero h1 {
+    /* Increasing specificity slightly or just relying on cascade */
+    font-size: 2.8rem;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+  }
+
+  /* Grid Layouts to Single Column */
+  .grid-3,
+  .grid-2 {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* Adjust Spacing */
+  section {
+    padding: 5rem 0;
+  }
+
+  .container {
+    padding: 0 1.5rem;
+  }
+
+  /* AFOS Specific Mobile Adjustments */
+  .afos-header h2 {
+    font-size: 2.2rem;
+  }
+
+  .product-highlight {
+    margin: 0 1rem 3rem;
+  }
+
+  /* Hero Logo resize for mobile */
+  .hero-logo {
+    width: 150px;
+    /* Adjusted for mobile as well */
+  }
+
+  /* Footer Stack on Mobile */
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .footer-right {
+    text-align: center;
+  }
+
+  .social-links a {
+    margin: 0 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #hero h1 {
+    font-size: 2.2rem;
+  }
+
+  #hero h2 {
+    font-size: 1rem;
+  }
+}
