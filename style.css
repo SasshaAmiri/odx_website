@@ -505,6 +505,11 @@ footer {
   .social-links a {
     margin: 0 0.8rem;
   }
+
+  /* Hide Scroll Indicator on Mobile */
+  .scroll-indicator {
+    display: none;
+  }
 }
 
 @media (max-width: 480px) {
